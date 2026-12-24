@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1024 1024%22%3E%3Crect width=%221024%22 height=%221024%22 rx=%22220%22 fill=%22%23141414%22/%3E%3Cg transform=%22translate%28512 512%29 scale%281.45%29 translate%28-512 -512%29%22%3E%3Cpath d=%22M267 672V352h84l116 156 116-156h84v320h-84V488L467 644 351 488v184z%22 fill=%22%23fff%22/%3E%3Crect x=%22697%22 y=%22612%22 width=%2260%22 height=%2260%22 fill=%22%238FA8FF%22/%3E%3C/g%3E%3C/svg%3E">
+<title>The Maker's Market</title>
+<meta name="description" content="The Maker's Market: Egyptian handmade crafts from named workshops, in a Flutter store with cart, checkout, order tracking and an owner's dashboard. English and Arabic, light and dark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+// Light, dark, or the phone's own until someone chooses. Set before the page is
+// drawn, so a dark visit never starts white.
+var LOOK_KEY='mm-landing-look',LOOKS=['auto','light','dark'],phoneDark=matchMedia('(prefers-color-scheme: dark)');
+var look=new URLSearchParams(location.search).get('look');
+if(LOOKS.indexOf(look)<0){try{look=localStorage.getItem(LOOK_KEY);}catch(e){}}
+if(LOOKS.indexOf(look)<0)look='auto';
+function paint(){
+  var dark=look==='dark'||(look==='auto'&&phoneDark.matches);
+  document.documentElement.dataset.look=dark?'dark':'light';
+  document.querySelectorAll('source[data-dark]').forEach(function(s){s.media=dark?'all':'not all';});
+}
+paint();
+phoneDark.addEventListener('change',paint);
+</script>
+<style>
+:root{--ink:#141414;--on-ink:#fff;--wall:#fff;--shelf:#F4F4F2;--muted:#6B6B6B;--line:#E8E8E6;--blue:#1F4FD8;--gutter:max(24px,calc((100vw - 1240px)/2))}
+:root[data-look=dark]{--ink:#F2F2F0;--on-ink:#141414;--wall:#0F0F0F;--shelf:#1A1A1A;--muted:#A3A3A0;--line:#2B2B2B;--blue:#8FA8FF;--on-blue:#141414;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-look]){--ink:#F2F2F0;--on-ink:#141414;--wall:#0F0F0F;--shelf:#1A1A1A;--muted:#A3A3A0;--line:#2B2B2B;--blue:#8FA8FF;--on-blue:#141414;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{font-family:"Instrument Sans","IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--wall);color:var(--ink);line-height:1.55;overflow-x:hidden}
+[dir=rtl] body{font-family:"IBM Plex Sans Arabic","Instrument Sans",system-ui,sans-serif}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-weight:500;line-height:1.15}
+[dir=ltr] h1,[dir=ltr] h2{letter-spacing:-.03em}
+h1{font-size:clamp(38px,5.6vw,72px);line-height:1.04}
+[dir=rtl] h1{line-height:1.25}
+h2{font-size:clamp(28px,3.4vw,42px);margin-bottom:12px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{padding-inline:var(--gutter)}
+section{padding-top:104px}
+.sub{color:var(--muted);max-width:62ch}
+nav{display:flex;align-items:center;justify-content:space-between;padding-block:20px}
+.logo{display:flex;gap:10px;align-items:center;font-size:20px;font-weight:600;text-decoration:none}
+.logo svg{width:28px;height:28px;flex:none}
+.logo>span{white-space:nowrap}
+[dir=rtl] .the{display:none}
+nav .right{display:flex;align-items:center;gap:26px}
+nav .links{display:flex;gap:26px;font-size:15px}
+nav .links a{text-decoration:none;color:var(--muted)}
+nav .links a:hover{color:var(--ink)}
+.lang{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:500;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;cursor:pointer}
+.look{appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--wall);color:var(--ink);font:inherit;font-weight:500;font-size:15px;min-height:44px;padding:0 16px;border-radius:10px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:64px;align-items:end;padding-block:56px 48px}
+.lead{font-size:18px;color:var(--muted);margin-bottom:24px;max-width:52ch}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 20px;border-radius:10px;font-weight:500;text-decoration:none;border:1px solid var(--line)}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+/* The rooms share one height: each grows by its picture's proportions. */
+.walk{display:flex;list-style:none;padding:0}
+.walk li{flex:.95 1 0}
+.walk li.long{flex-grow:1.25}
+.walk a{display:block;text-decoration:none}
+.walk img{width:100%;height:auto}
+.walk .label{padding:16px 16px 0}
+.walk li:first-child .label{padding-inline-start:var(--gutter)}
+.walk h3{font-size:20px}
+.walk a:hover h3{color:var(--blue)}
+.walk p{font-size:15px;color:var(--muted);margin-top:4px;max-width:34ch}
+.note{margin-top:28px;font-size:15px}
+.facts{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;margin-top:28px}
+.facts div{border-top:1px solid var(--line);padding-block:20px 28px;display:grid;grid-template-columns:170px 1fr;gap:20px}
+.facts h3{font-size:17px;line-height:1.45}
+.facts p{color:var(--muted)}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:28px}
+.shots .screen{aspect-ratio:390/844;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.screen img,.screen iframe{width:100%;height:100%;border:0;display:block;object-fit:cover;object-position:top}
+figcaption{font-size:15px;color:var(--muted);margin-top:12px}
+.live{position:relative}
+.live button{position:absolute;inset-inline-start:50%;bottom:24px;transform:translateX(-50%);border:0;cursor:pointer;font:inherit;font-weight:500;min-height:48px;padding:0 20px;border-radius:10px;background:var(--blue);color:var(--on-blue,#fff);white-space:nowrap}
+[dir=rtl] .live button{transform:translateX(50%)}
+.board{margin-top:56px}
+.board .screen{aspect-ratio:1280/800;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+footer{margin-top:104px;padding-block:28px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
+.more{display:flex;gap:24px}
+@media (max-width:860px){
+  section{padding-top:72px}
+  .hero{grid-template-columns:1fr;gap:20px;padding-block:28px 36px}
+  nav .links{display:none}
+  nav .right{gap:8px}
+  .lang,.look{padding:0 12px}
+  .logo{font-size:18px;gap:8px}
+  .the{display:none}
+  .walk{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none}
+  .walk li{flex:0 0 72vw;scroll-snap-align:start}
+  .walk li.long{flex-basis:94.7vw}
+  .facts{grid-template-columns:1fr}
+  .facts div{grid-template-columns:1fr;gap:4px;padding-block:16px 20px}
+  .shots{grid-template-columns:1fr;gap:40px}
+  .board .screen{aspect-ratio:auto}
+  .board iframe{height:640px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <a class="logo" href="./"><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="220" fill="#141414"/><g transform="translate(512 512) scale(1.45) translate(-512 -512)"><path d="M267 672V352h84l116 156 116-156h84v320h-84V488L467 644 351 488v184z" fill="#fff"/><rect x="697" y="612" width="60" height="60" fill="#8FA8FF"/></g></svg><span><span class="the">The </span><span data-t="name">Maker's Market</span></span></a>
+    <div class="right">
+      <div class="links"><a href="#makers" data-t="navMakers">Makers</a><a href="#screens" data-t="navScreens">Screens</a><a href="#tech" data-t="navTech">How it's built</a><a href="https://github.com/EyadOraby/makers-market">GitHub</a></div>
+      <select class="look" id="look" aria-label="Light or dark" data-tl="look"><option value="auto" data-t="auto">Auto</option><option value="light" data-t="light">Light</option><option value="dark" data-t="dark">Dark</option></select>
+      <button class="lang" type="button" id="lang" lang="ar">العربية</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <h1 data-t="h1">Pottery, weaving and lamps, straight from the workshop.</h1>
+    <div>
+      <p class="lead" data-t="lead">A Flutter store for Egyptian crafts. Every piece names the workshop and town it comes from, and the whole app works in English and Arabic, on phones and on the web.</p>
+      <div class="ctas">
+        <a class="btn primary" data-app="app/?demo=1" href="app/?demo=1" data-t="ctaDemo">Open the live demo</a>
+        <a class="btn" data-app="app/?screen=admin&amp;demo=1" href="app/?screen=admin&amp;demo=1" data-t="ctaDashboard">Owner's dashboard</a>
+        <a class="btn" href="https://github.com/EyadOraby/makers-market/releases/download/android/makers-market.apk" data-t="ctaAndroid">Android app</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="makers">
+  <ul class="walk">
+    <li><a data-app="app/?demo=1&amp;screen=maker&amp;name=Rawya's%20studio" href="app/?demo=1&amp;screen=maker&amp;name=Rawya's%20studio">
+      <picture><source srcset="img/room-tunis-dark.png" media="(prefers-color-scheme:dark)" data-dark><img src="img/room-tunis.png" width="684" height="720" alt="A clay vase painted with birds and a palm, and four teal plates on a plinth" data-ta="m1a"></picture>
+      <div class="label"><h3 data-t="m1t">Tunis Village</h3><p data-t="m1">Glazed pottery from the potters' village on Lake Qarun, Fayoum.</p></div></a></li>
+    <li class="long"><a data-app="app/?demo=1&amp;screen=maker&amp;name=Gharb%20Soheil%20Makers" href="app/?demo=1&amp;screen=maker&amp;name=Gharb%20Soheil%20Makers">
+      <picture><source srcset="img/room-soheil-dark.png" media="(prefers-color-scheme:dark)" data-dark><img src="img/room-soheil.png" width="900" height="720" alt="Two Nubian baskets, one with a lid, and a beaded bracelet on a plinth" data-ta="m3a"></picture>
+      <div class="label"><h3 data-t="m3t">Gharb Soheil</h3><p data-t="m3">Coiled palm-frond baskets and beadwork from Nubian Aswan.</p></div></a></li>
+    <li><a data-app="app/?demo=1&amp;screen=maker&amp;name=Akhmim%20Weavers" href="app/?demo=1&amp;screen=maker&amp;name=Akhmim%20Weavers">
+      <picture><source srcset="img/room-akhmim-dark.png" media="(prefers-color-scheme:dark)" data-dark><img src="img/room-akhmim.png" width="684" height="720" alt="A striped cotton throw and a linen scarf hanging on a wall" data-ta="m2a"></picture>
+      <div class="label"><h3 data-t="m2t">Akhmim</h3><p data-t="m2">Cotton and linen woven on wooden looms in Sohag.</p></div></a></li>
+    <li class="long"><a data-app="app/?demo=1&amp;screen=maker&amp;name=El%20Moez%20Metalworks" href="app/?demo=1&amp;screen=maker&amp;name=El%20Moez%20Metalworks">
+      <picture><source srcset="img/room-moez-dark.png" media="(prefers-color-scheme:dark)" data-dark><img src="img/room-moez.png" width="900" height="720" alt="A pierced brass lantern, a copper lamp hanging from the ceiling and a silver cuff" data-ta="m4a"></picture>
+      <div class="label"><h3 data-t="m4t">Al-Muizz Street</h3><p data-t="m4">Pierced brass lanterns and engraved copper in old Cairo.</p></div></a></li>
+  </ul>
+  <div class="wrap"><p class="sub note" data-t="makersSub">The catalogue follows real Egyptian craft traditions. The workshops in the demo are made up; the towns and their crafts are not.</p></div>
+</div>
+
+<section id="screens" class="wrap">
+  <h2 data-t="screensTitle">Try it here</h2>
+  <p class="sub" data-t="screensSub">The first screen is the real app, running in the page.</p>
+  <div class="shots">
+    <figure><div class="screen live" data-app="app/?demo=1" data-title="The Maker's Market app"><img src="img/phone.jpg" alt="The shop screen: two makers' rooms side by side above a grid of handmade pieces" data-ta="altPhone"><button type="button" data-t="tryHere">Start the app</button></div><figcaption data-t="capShop">The shop opens on a walk past every maker's room.</figcaption></figure>
+    <figure><div class="screen"><img src="img/phone-product.jpg" alt="A product page for a glazed vase with its maker, price and delivery terms" data-ta="altProduct" loading="lazy"></div><figcaption data-t="capProduct">A piece, with its maker's name one tap from their workshop.</figcaption></figure>
+    <figure><div class="screen"><img src="img/phone-ar.jpg" alt="The shop screen in Arabic and in dark, laid out right to left" data-ta="altArabic" loading="lazy"></div><figcaption data-t="capArabic">The same shop in Arabic, right to left, and in dark.</figcaption></figure>
+  </div>
+  <figure class="board"><div class="screen live" data-app="app/?screen=admin&amp;demo=1" data-title="Owner's dashboard"><img src="img/dashboard.jpg" alt="The owner's dashboard with revenue, orders and a weekly chart" data-ta="altDashboard" loading="lazy"><button type="button" data-t="openDashboard">Open the dashboard</button></div><figcaption data-t="capDashboard">The owner's dashboard, fed by the same orders.</figcaption></figure>
+</section>
+
+<section id="features" class="wrap">
+  <h2 data-t="featuresTitle">What it does</h2>
+  <div class="facts">
+    <div><h3 data-t="f1t">Browse by craft</h3><p data-t="f1">Search, six craft categories, sorting and a grid that adapts from phone to desktop.</p></div>
+    <div><h3 data-t="f2t">Meet the maker</h3><p data-t="f2">Each workshop has its own page and its own room, with every piece drawn in code.</p></div>
+    <div><h3 data-t="f3t">A cart that stays</h3><p data-t="f3">Saved on the device with Hive, with promo codes and free shipping over EGP 2,000.</p></div>
+    <div><h3 data-t="f4t">Checkout and tracking</h3><p data-t="f4">Address, phone and payment, then an order history with each order's status.</p></div>
+    <div><h3 data-t="f5t">Owner's dashboard</h3><p data-t="f5">Revenue, orders, best sellers and sales by category, from the same data.</p></div>
+    <div><h3 data-t="f6t">Two languages, two looks</h3><p data-t="f6">English and Arabic, right to left, in light and dark. It starts the way your phone is set, and you can change both in the app.</p></div>
+  </div>
+</section>
+
+<section id="tech" class="wrap">
+  <h2 data-t="techTitle">How it's built</h2>
+  <p class="sub" data-t="techSub">Flutter and Dart, with BLoC for state, Dio for the network, Hive for storage and CustomPainter for the art. GitHub Actions tests it and publishes it. The catalogue is published with this site, so the app loads it live and falls back to the last saved copy, then a bundled one, when offline.</p>
+</section>
+
+<div class="wrap"><footer><span data-t="by">The Maker's Market by Eyad Oraby</span><span class="more"><a href="privacy.html" data-t="privacy">Privacy policy</a><a href="https://github.com/EyadOraby/makers-market" data-t="source">Source on GitHub</a></span></footer></div>
+<script>
+var AR={
+  look:'فاتح أو داكن',auto:'تلقائي',light:'فاتح',dark:'داكن',
+  name:'سوق الصنّاع',navMakers:'الصنّاع',navScreens:'الشاشات',navTech:'كيف بُني',
+  h1:'فخار ونسيج وفوانيس، من الورشة مباشرة.',
+  lead:'متجر Flutter للحرف المصرية. كل قطعة تذكر الورشة والبلدة التي جاءت منها، والتطبيق كله يعمل بالعربية والإنجليزية، على الهاتف والويب.',
+  ctaDemo:'افتح العرض المباشر',ctaDashboard:'لوحة صاحب المتجر',ctaAndroid:'تطبيق Android',tryHere:'شغّل التطبيق',
+  makersSub:'الكتالوج يتبع حرفًا مصرية حقيقية. الورش في العرض من الخيال، أما البلدات وحرفها فحقيقية.',
+  m1t:'قرية تونس',m1:'فخار مزجج من قرية الخزافين على بحيرة قارون، الفيوم.',
+  m2t:'أخميم',m2:'قطن وكتان يُنسج على أنوال خشبية في سوهاج.',
+  m3t:'غرب سهيل',m3:'سلال من سعف النخيل وخرز من أسوان النوبية.',
+  m4t:'شارع المعز',m4:'فوانيس نحاسية مخرّمة ونحاس محفور في القاهرة القديمة.',
+  featuresTitle:'ماذا يقدّم',
+  f1t:'تصفح حسب الحرفة',f1:'بحث، وست فئات للحرف، وترتيب، وشبكة تتكيف من الهاتف إلى الكمبيوتر.',
+  f2t:'تعرّف على الصانع',f2:'لكل ورشة صفحتها وغرفتها، وكل قطعة مرسومة بالكود.',
+  f3t:'سلة تبقى',f3:'محفوظة على الجهاز بـ Hive، مع أكواد خصم وشحن مجاني فوق 2,000 جنيه.',
+  f4t:'الدفع والتتبع',f4:'العنوان والهاتف والدفع، ثم سجل طلبات بحالة كل طلب.',
+  f5t:'لوحة صاحب المتجر',f5:'الإيرادات والطلبات والأكثر مبيعًا والمبيعات حسب الفئة، من البيانات نفسها.',
+  f6t:'لغتان ومظهران',f6:'العربية والإنجليزية، فاتح وداكن. يبدأ بما اخترته في هاتفك، ويمكنك تغييره من داخل التطبيق.',
+  screensTitle:'جرّبه هنا',screensSub:'الشاشة الأولى هي التطبيق الحقيقي، يعمل داخل الصفحة.',capShop:'يبدأ المتجر بجولة أمام غرف كل الصنّاع.',capDashboard:'لوحة صاحب المتجر، من الطلبات نفسها.',capProduct:'قطعة واسم صانعها، وعلى بعد لمسة من ورشته.',capArabic:'المتجر نفسه بالعربية، وفي المظهر الداكن.',openDashboard:'افتح اللوحة',
+  techTitle:'كيف بُني',
+  techSub:'Flutter وDart، مع BLoC للحالة وDio للشبكة وHive للتخزين وCustomPainter للرسوم. تختبره GitHub Actions وتنشره. الكتالوج يُنشر مع هذا الموقع، فيحمّله التطبيق مباشرة، ويعود لآخر نسخة محفوظة ثم لنسخة مضمّنة عند انقطاع الإنترنت.',
+  by:'سوق الصنّاع من إياد عرابي',source:'الكود على GitHub',privacy:'سياسة الخصوصية',
+  m1a:'مزهرية فخار عليها طيور ونخلة، وأربعة أطباق على قاعدة عرض',m2a:'مفرش قطني مقلّم ووشاح كتان معلّقان على الحائط',m3a:'سلتان نوبيتان إحداهما بغطاء، وسوار خرز على قاعدة عرض',m4a:'فانوس نحاسي مخرّم ومصباح نحاسي معلّق وسوار فضي',
+  altPhone:'شاشة المتجر: غرف الصنّاع متجاورة فوق شبكة من القطع اليدوية',altProduct:'صفحة منتج لمزهرية مزججة بصانعها وسعرها وشروط التوصيل',altArabic:'شاشة المتجر بالعربية وفي المظهر الداكن',altDashboard:'لوحة صاحب المتجر بالإيرادات والطلبات ورسم أسبوعي'
+};
+var KEY='mm-landing-lang';
+// The app opens in what this page is showing; without a choice, both follow the phone.
+function appLink(path,lang){return path+(chosen?'&lang='+lang:'')+(look==='auto'?'':'&look='+look);}
+function links(){document.querySelectorAll('a[data-app]').forEach(function(a){a.href=appLink(a.dataset.app,lang);});}
+function apply(lang){
+  var html=document.documentElement;
+  html.lang=lang;html.dir=lang==='ar'?'rtl':'ltr';
+  document.title=lang==='ar'?'سوق الصنّاع':"The Maker's Market";
+  document.querySelectorAll('[data-t]').forEach(function(el){
+    if(el.dataset.en===undefined)el.dataset.en=el.textContent;
+    el.textContent=lang==='ar'?(AR[el.dataset.t]||el.dataset.en):el.dataset.en;
+  });
+  document.querySelectorAll('[data-ta]').forEach(function(el){
+    if(el.dataset.en===undefined)el.dataset.en=el.alt;
+    el.alt=lang==='ar'?(AR[el.dataset.ta]||el.dataset.en):el.dataset.en;
+  });
+  document.querySelectorAll('[data-tl]').forEach(function(el){
+    if(el.dataset.en===undefined)el.dataset.en=el.getAttribute('aria-label');
+    el.setAttribute('aria-label',lang==='ar'?AR[el.dataset.tl]:el.dataset.en);
+  });
+  links();
+  var b=document.getElementById('lang');
+  b.textContent=lang==='ar'?'English':'العربية';b.lang=lang==='ar'?'en':'ar';
+}
+var lang=new URLSearchParams(location.search).get('lang');
+if(lang!=='ar'&&lang!=='en'){try{lang=localStorage.getItem(KEY);}catch(e){}}
+var chosen=lang==='ar'||lang==='en';
+// Until someone chooses: the first of the browser's languages the page has.
+if(!chosen)lang=(navigator.languages||[navigator.language]).map(function(l){return l.slice(0,2);}).filter(function(l){return l==='ar'||l==='en';})[0]||'en';
+apply(lang);
+paint();
+var picker=document.getElementById('look');
+picker.value=look;
+picker.addEventListener('change',function(){look=picker.value;try{localStorage.setItem(LOOK_KEY,look);}catch(e){}paint();links();});
+document.getElementById('lang').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';chosen=true;try{localStorage.setItem(KEY,lang);}catch(e){}apply(lang);});
+document.querySelectorAll('.live').forEach(function(box){
+  box.querySelector('button').addEventListener('click',function(){
+    var f=document.createElement('iframe');f.src=appLink(box.dataset.app,lang);f.title=box.dataset.title;
+    box.innerHTML='';box.appendChild(f);
+  });
+});
+</script>
+</body>
+</html>
