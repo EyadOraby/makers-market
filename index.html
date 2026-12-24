@@ -84,6 +84,7 @@ figcaption{font-size:15px;color:var(--muted);margin-top:12px}
 .board{margin-top:56px}
 .board .screen{aspect-ratio:1280/800;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 footer{margin-top:104px;padding-block:28px;color:var(--muted);font-size:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line)}
+footer p{flex-basis:100%;margin:0;max-width:72ch;font-size:13px}
 .more{display:flex;gap:24px}
 @media (max-width:860px){
   section{padding-top:72px}
@@ -173,7 +174,8 @@ footer{margin-top:104px;padding-block:28px;color:var(--muted);font-size:15px;dis
   <p class="sub" data-t="techSub">Flutter and Dart, with BLoC for state, Dio for the network, Hive for storage and CustomPainter for the art. GitHub Actions tests it and publishes it. The catalogue is published with this site, so the app loads it live and falls back to the last saved copy, then a bundled one, when offline.</p>
 </section>
 
-<div class="wrap"><footer><span data-t="by">The Maker's Market by Eyad Oraby</span><span class="more"><a href="privacy.html" data-t="privacy">Privacy policy</a><a href="https://github.com/EyadOraby/makers-market" data-t="source">Source on GitHub</a></span></footer></div>
+<div class="wrap"><footer><span data-t="by">The Maker's Market by Eyad Oraby</span><span class="more"><a href="privacy.html" data-t="privacy">Privacy policy</a><a href="https://github.com/EyadOraby/makers-market" data-t="source">Source on GitHub</a></span><p id="counted" data-t="counted" hidden>This site counts visits, clicks and errors to see what is useful. It uses no cookies and doesn't know who you are, and a browser that asks not to be tracked isn't counted. Daily totals are kept for up to 24 months.</p></footer></div>
+<script src="counts.js" async data-site="makers" data-url="https://portfolio-alpha-sepia-82.vercel.app/api/count" data-at="https://eyadoraby.github.io/makers-market/" data-page="/"></script>
 <script>
 var AR={
   look:'فاتح أو داكن',auto:'تلقائي',light:'فاتح',dark:'داكن',
@@ -197,9 +199,12 @@ var AR={
   techTitle:'كيف بُني',
   techSub:'Flutter وDart، مع BLoC للحالة وDio للشبكة وHive للتخزين وCustomPainter للرسوم. تختبره GitHub Actions وتنشره. الكتالوج يُنشر مع هذا الموقع، فيحمّله التطبيق مباشرة، ويعود لآخر نسخة محفوظة ثم لنسخة مضمّنة عند انقطاع الإنترنت.',
   by:'سوق الصنّاع من إياد عرابي',source:'الكود على GitHub',privacy:'سياسة الخصوصية',
+  counted:'يحسب هذا الموقع الزيارات والنقرات والأخطاء ليعرف ما المفيد. لا يستخدم ملفات تعريف الارتباط ولا يعرف من أنت، ولا يحسب أي متصفح يطلب عدم التتبع. تُحفظ مجاميع الأيام حتى 24 شهرًا.',
   m1a:'مزهرية فخار عليها طيور ونخلة، وأربعة أطباق على قاعدة عرض',m2a:'مفرش قطني مقلّم ووشاح كتان معلّقان على الحائط',m3a:'سلتان نوبيتان إحداهما بغطاء، وسوار خرز على قاعدة عرض',m4a:'فانوس نحاسي مخرّم ومصباح نحاسي معلّق وسوار فضي',
   altPhone:'شاشة المتجر: غرف الصنّاع متجاورة فوق شبكة من القطع اليدوية',altProduct:'صفحة منتج لمزهرية مزججة بصانعها وسعرها وشروط التوصيل',altArabic:'شاشة المتجر بالعربية وفي المظهر الداكن',altDashboard:'لوحة صاحب المتجر بالإيرادات والطلبات ورسم أسبوعي'
 };
+var counter=document.querySelector('script[data-site]');
+document.getElementById('counted').hidden=!(counter&&location.href.indexOf(counter.dataset.at)===0);
 var KEY='mm-landing-lang';
 // The app opens in what this page is showing; without a choice, both follow the phone.
 function appLink(path,lang){return path+(chosen?'&lang='+lang:'')+(look==='auto'?'':'&look='+look);}
@@ -234,7 +239,7 @@ paint();
 var picker=document.getElementById('look');
 picker.value=look;
 picker.addEventListener('change',function(){look=picker.value;try{localStorage.setItem(LOOK_KEY,look);}catch(e){}paint();links();});
-document.getElementById('lang').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';chosen=true;try{localStorage.setItem(KEY,lang);}catch(e){}apply(lang);});
+document.getElementById('lang').addEventListener('click',function(){lang=lang==='ar'?'en':'ar';chosen=true;(window.siteCounts=window.siteCounts||[]).push(['click','lang/'+lang]);try{localStorage.setItem(KEY,lang);}catch(e){}apply(lang);});
 document.querySelectorAll('.live').forEach(function(box){
   box.querySelector('button').addEventListener('click',function(){
     var f=document.createElement('iframe');f.src=appLink(box.dataset.app,lang);f.title=box.dataset.title;
